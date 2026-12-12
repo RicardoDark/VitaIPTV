@@ -5,8 +5,8 @@
 #include <string.h>
 
 #define LIST_Y   70
-#define ROW_H    36                       /* 0.5.0: 36 (was 33) for text at the size of the settings */
-#define LIST_FS  1.2f                     /* 0.5.0: the size of the settings screen (FS in scr_form) */
+#define ROW_H    52                       /* 0.5.0: 36 (was 33) for text at the size of the settings */
+#define LIST_FS  1.7f                     /* 0.5.0: the size of the settings screen (FS in scr_form) */
 
 /* Playlist cards: a big coloured type tag, the name and a dim second line. */
 
@@ -664,14 +664,14 @@ static void list_area(int x0, int w, int count, int sel, int *scroll, ScrRowFn f
         if (numbers && row.number > 0) {
             char nb[16];
             snprintf(nb, sizeof nb, "%d", row.number);
-            ui_text(x0 + 60 - ui_text_w(1.0f, nb), y + 25, is_sel ? UI_TEXT : UI_DIM, 1.0f, nb);
+            ui_text(x0 + 60 - ui_text_w(1.35f, nb), y + 34, is_sel ? UI_TEXT : UI_DIM, 1.35f, nb);
             x = x0 + 70;
         }
         int rw = 0;
         if (row.right && row.right[0]) {
-            rw = ui_text_w(1.0f, row.right);
-            if (rw > 170) rw = 170;
-            ui_text_fit(x0 + w - 18 - rw, y + 25, is_sel ? ui_theme.sel_text : UI_DIM, 1.0f, row.right, 170);
+            rw = ui_text_w(1.35f, row.right);
+            if (rw > 210) rw = 210;
+            ui_text_fit(x0 + w - 18 - rw, y + 34, is_sel ? ui_theme.sel_text : UI_DIM, 1.35f, row.right, 210);
         }
         if (row.fav) { ui_star(x + 8, y + ROW_H / 2, 8, UI_FAV); x += 22; }   /* 0.5.0: a favourite */
         if (row.check) { ui_check(x + 8, y + ROW_H / 2, 8, RGBA8(64, 226, 160, 255)); x += 24; }   /* 0.7.0: watched */
@@ -683,7 +683,7 @@ static void list_area(int x0, int w, int count, int sel, int *scroll, ScrRowFn f
             ui_round_rect(x, fy + 3, 18, 12, 2, fc);
             x += 28;
         }
-        ui_text_fit(x, y + 26, (focused || is_sel) ? UI_TEXT : RGBA8(190, 194, 210, 255), LIST_FS, row.name, x0 + w - 28 - rw - x);
+        ui_text_fit(x, y + 35, (focused || is_sel) ? UI_TEXT : RGBA8(190, 194, 210, 255), LIST_FS, row.name, x0 + w - 28 - rw - x);
     }
     ui_scrollbar(x0 + w - 8, LIST_Y + 2, SCR_ROWS * ROW_H - 4, *scroll, SCR_ROWS, count);
 }

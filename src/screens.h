@@ -4,7 +4,7 @@
 #include "ui.h"
 #include <stdint.h>
 
-#define SCR_ROWS 11                     /* list rows per page (0.5.0: 11 taller rows for the bigger letters) */
+#define SCR_ROWS 8                      /* list rows per page (0.5.0: 11 taller rows for the bigger letters) */
 #define SCR_SRC_ROWS 7                  /* playlist cards per page */
 
 typedef struct {
